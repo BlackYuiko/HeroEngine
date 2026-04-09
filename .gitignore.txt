@@ -1,0 +1,19 @@
+# Build results
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+
+# Rider / VSCode (opcional)
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
