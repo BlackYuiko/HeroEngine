@@ -1,0 +1,156 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\isard\\source\\repos\\HeroEngine\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\core\\models\\aheroes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:core\\models\\aheroes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\core\\models\\warrior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:core\\models\\warrior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\core\\managers\\heromanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:core\\managers\\heromanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\ui\\uiconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:ui\\uiconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\ui\\createhero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:ui\\createhero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\core\\models\\rogue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:core\\models\\rogue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|c:\\users\\isard\\source\\repos\\heroengine\\core\\models\\mage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6B1C71C-D3D9-4DA2-981C-D892274144F1}|HeroEngine.csproj|solutionrelative:core\\models\\mage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UIConfig.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\UI\\UIConfig.cs",
+              "RelativeDocumentMoniker": "UI\\UIConfig.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\UI\\UIConfig.cs",
+              "RelativeToolTip": "UI\\UIConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-09T15:25:00.765Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HeroManager.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Managers\\HeroManager.cs",
+              "RelativeDocumentMoniker": "Core\\Managers\\HeroManager.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Managers\\HeroManager.cs",
+              "RelativeToolTip": "Core\\Managers\\HeroManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:40:55.258Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CreateHero.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\UI\\CreateHero.cs",
+              "RelativeDocumentMoniker": "UI\\CreateHero.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\UI\\CreateHero.cs",
+              "RelativeToolTip": "UI\\CreateHero.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:45:02.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Rogue.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\Rogue.cs",
+              "RelativeDocumentMoniker": "Core\\Models\\Rogue.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\Rogue.cs",
+              "RelativeToolTip": "Core\\Models\\Rogue.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAC4AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T15:15:17.982Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Mage.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\Mage.cs",
+              "RelativeDocumentMoniker": "Core\\Models\\Mage.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\Mage.cs",
+              "RelativeToolTip": "Core\\Models\\Mage.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAwwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T15:14:47.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Warrior.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\Warrior.cs",
+              "RelativeDocumentMoniker": "Core\\Models\\Warrior.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\Warrior.cs",
+              "RelativeToolTip": "Core\\Models\\Warrior.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T17:31:46.432Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AHeroes.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\AHeroes.cs",
+              "RelativeDocumentMoniker": "Core\\Models\\AHeroes.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Core\\Models\\AHeroes.cs",
+              "RelativeToolTip": "Core\\Models\\AHeroes.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T17:13:56.273Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\isard\\source\\repos\\HeroEngine\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAgwDcAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T16:07:26.227Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
