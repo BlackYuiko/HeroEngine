@@ -15,38 +15,45 @@ namespace HeroEngine
             {
                 Console.WriteLine(UIConfig.MenuHeroEngine);
                 Console.WriteLine(UIConfig.MenuCreateHero);
-                Console.WriteLine(UIConfig.MenuStats);
+                Console.WriteLine(UIConfig.MenuHeroStats);
+                Console.WriteLine(UIConfig.MenuCreateAbility);
+                Console.WriteLine(UIConfig.MenuAbilityStats);
                 Console.WriteLine(UIConfig.MenuCombat);
                 Console.WriteLine(UIConfig.MenuExit);
                 Console.Write(UIConfig.MenuChooseOption);
 
-
                 if (int.TryParse(Console.ReadLine(), out int numberMenuInput))
                 {
-                    if (numberMenuInput >= 0 && numberMenuInput <= 3)
+                    switch (numberMenuInput)
                     {
-                        if (numberMenuInput == 0)
-                        {
+                        case 0:
                             exit = true;
                             Console.Write(UIConfig.GoodBye);
-                        }
-                        else if (numberMenuInput == 1)
-                        {
-                            
-                            CreateHero.CreateHeroMenu();
-                        }
-                        else if (numberMenuInput == 2)
-                        {
+                            break;
+
+                        case 1:
+                            HeroMenu.CreateHeroMenu();
+                            break;
+
+                        case 2:
                             HeroManager.ListHeroes();
-                        }
-                        else
-                        {
-                            HeroManager.ChooseHero();
-                        }
-                    }
-                    else
-                    {
-                        Console.WriteLine(UIConfig.ErrorNumberInput);
+                            break;
+
+                        case 3:
+                            
+                            break;
+
+                        case 4:
+                            
+                            break;
+
+                        case 5:
+                            HeroMenu.ChooseHero();
+                            break;
+
+                        default:
+                            Console.WriteLine(UIConfig.ErrorNumberInput);
+                            break;
                     }
                 }
                 else
