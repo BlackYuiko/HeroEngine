@@ -6,11 +6,12 @@ namespace HeroEngine.Interfaces
 {
     public interface IAbility
     {
-        public string Name { get; set; }
-        public int ManaCost {get; set;}
+        string Name { get; }
+        int ManaCost {get; }
+        AbilityType Type { get; }
+        AbilityRarity Rarity { get; }
 
-        public AbilityType AbilityType { get; set; }
-
-        public AbilityRarity AbilityRarity { get; set; }
+        void Use(AHeroes caster);
+        void AbilityPresentation();
     }
 }

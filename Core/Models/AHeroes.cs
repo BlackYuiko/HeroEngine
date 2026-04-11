@@ -21,6 +21,19 @@ namespace HeroEngine.Core.Models
         public abstract void Attack();
         
         public abstract void ReceiveDamage(int dmgReceived);
-        
+
+        public virtual void Heal(int amount)
+        {
+            CurrentHP += amount;
+            if (CurrentHP > MaxHP) CurrentHP = MaxHP;
+
+            Console.WriteLine($"{Name} heals {amount} HP! HP: {CurrentHP}/{MaxHP}");
+        }
+
+        public virtual void Support(string msgSupport)
+        {
+            Console.WriteLine($"{Name} support all the team with a message: {msgSupport}");
+        }
+
     }
 }

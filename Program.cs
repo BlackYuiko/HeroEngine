@@ -18,6 +18,7 @@ namespace HeroEngine
                 Console.WriteLine(UIConfig.MenuHeroStats);
                 Console.WriteLine(UIConfig.MenuCreateAbility);
                 Console.WriteLine(UIConfig.MenuAbilityStats);
+                Console.WriteLine(UIConfig.MenuAsignAbilityToHero);
                 Console.WriteLine(UIConfig.MenuCombat);
                 Console.WriteLine(UIConfig.MenuExit);
                 Console.Write(UIConfig.MenuChooseOption);
@@ -32,23 +33,26 @@ namespace HeroEngine
                             break;
 
                         case 1:
-                            HeroMenu.CreateHeroMenu();
+                            HeroMenu.CreateHero();
                             break;
 
                         case 2:
-                            HeroManager.ListHeroes();
+                            HeroMenu.ListHeroes();
                             break;
 
                         case 3:
-                            
+                            AbilityMenu.CreateAbility();
                             break;
 
                         case 4:
-                            
+                            AbilityMenu.ListAbilities();
+                            break;
+                        case 5:
+                            HeroMenu.ChooseHeroToAsignAbility();
                             break;
 
-                        case 5:
-                            HeroMenu.ChooseHero();
+                        case 6:
+                            HeroMenu.ChooseHeroToFigth();
                             break;
 
                         default:

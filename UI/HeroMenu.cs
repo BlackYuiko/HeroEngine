@@ -5,9 +5,9 @@ using System;
 
 namespace HeroEngine.UI
 {
-    public class HeroMenu
+    public static class HeroMenu
     {
-        public static void CreateHeroMenu()
+        public static void CreateHero()
         {
             Console.WriteLine(UIConfig.MenuWarrior);
             Console.WriteLine(UIConfig.MenuMage);
@@ -82,18 +82,51 @@ namespace HeroEngine.UI
                 }
             }
         }
-
-        public static void ChooseHero()
+        public static void ChooseHeroToAsignAbility()
         {
             var heroes = HeroManager.GetHeroes();
 
-            if (heroes.Count == 0)
+            var abilities = AbilityManager.GetAbilities();
+
+            
+            if (heroes.Count != 0 && abilities.Count != 0)
             {
-                Console.WriteLine(UIConfig.NoHeroesToCombat);
+                Console.WriteLine();
+                for (int i = 0; i < heroes.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1} - {heroes[i].Name}");
+                }
+
+                Console.Write(UIConfig.ChooseHeroToAsignAbility);
+                if (int.TryParse(Console.ReadLine(), out int numberHeroInput))
+                {
+                    if (numberHeroInput > 0 && numberHeroInput <= heroes.Count)
+                    {
+                        AbilityMenu.AsignAbilityToHero(heroes[numberHeroInput - 1]);
+                        
+                    }
+                    else
+                    {
+                        Console.WriteLine(UIConfig.ErrorNumberInput);
+                    }
+                }
+                else
+                {
+                    Console.WriteLine(UIConfig.ErrorNumberInput);
+                }
             }
             else
             {
-                //Print the index and the Name of the heroes
+                Console.WriteLine(UIConfig.NoHeroesOrHabilities);
+            }
+        }
+
+        public static void ChooseHeroToFigth()
+        {
+            var heroes = HeroManager.GetHeroes();
+
+            if (heroes.Count != 0)
+            {
                 for (int i = 0; i < heroes.Count; i++)
                 {
                     Console.WriteLine($"{i + 1} - {heroes[i].Name}");
@@ -122,6 +155,10 @@ namespace HeroEngine.UI
                 {
                     Console.WriteLine(UIConfig.ErrorNumberInput);
                 }
+            }
+            else
+            {
+                Console.WriteLine(UIConfig.NoHeroesToCombat);
             }
         }
     }
