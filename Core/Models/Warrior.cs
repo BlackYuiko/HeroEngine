@@ -1,32 +1,26 @@
-﻿using System;
+﻿using HeroEngine.UI;
+using System;
 
 namespace HeroEngine.Core.Models
 {
     public class Warrior : AHeroes
     {
-        private const int HP_PER_LEVEL = 25;
-        private const int ARMOR_PER_LEVEL = 10;
-        private const int DMG_PER_LEVEL = 5;
 
-        private const int BASE_HP = 100;
-        private const int BASE_ARMOR = 25;
-        private const int BASE_DAMAGE = 20;
-
-        private const string BATTLE_CRY = "'FOR THE ABSOLUTE!'";
+        private readonly string battleCry = UIConfig.BattleCry;
 
         private int Armor;
 
         public Warrior(string name, int level) : base(name, level) 
         {
             // Stats base for level 1
-            int baseHP = BASE_HP;
-            int baseArmor = BASE_ARMOR;
-            int baseDamage = BASE_DAMAGE;
+            int baseHP = UIConfig.WarriorBaseHP;
+            int baseArmor = UIConfig.WarriorBaseArmor;
+            int baseDamage = UIConfig.WarriorBaseDmg;
 
             // Scalable
-            MaxHP = baseHP + (level * HP_PER_LEVEL);
-            Armor = baseArmor + (level * ARMOR_PER_LEVEL);
-            DmgAttack = baseDamage + (level * DMG_PER_LEVEL);
+            MaxHP = baseHP + (level * UIConfig.WarriorHPPerLevel);
+            Armor = baseArmor + (level * UIConfig.WarriorArmorPerLevel);
+            DmgAttack = baseDamage + (level * UIConfig.WarriorDmgPerLevel);
 
             CurrentHP = MaxHP;
         }
@@ -34,13 +28,13 @@ namespace HeroEngine.Core.Models
         public override void Presentation()
         {
             Console.WriteLine($"==={Name}'s STATS===");
-            Console.WriteLine($"Level: {Level}, HP: {MaxHP}, Armor: {Armor}, Damage: {DmgAttack}");
-            Console.WriteLine($"Battle Cry: {BATTLE_CRY}");
+            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}, Armor: {Armor}, Damage: {DmgAttack}");
+            Console.WriteLine($"Battle Cry: {battleCry}");
         }
         
         public override void Attack()
         {
-            Console.WriteLine($"Battle Cry: {BATTLE_CRY}");
+            Console.WriteLine($"Battle Cry: {battleCry}");
             Console.WriteLine($"{Name} attacks! Deals {DmgAttack} damage.");
         }
 

@@ -10,10 +10,13 @@ obj/
 *.suo
 *.userosscache
 
-# Rider / VSCode (opcional)
+# Rider / VSCode
 .idea/
 .vscode/
 
 # OS files
 .DS_Store
 Thumbs.db
+
+# Log files
+*.log

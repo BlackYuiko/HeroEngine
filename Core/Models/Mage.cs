@@ -1,39 +1,82 @@
-﻿using System;
+﻿using HeroEngine.Interfaces;
+using HeroEngine.UI;
+using System;
 
 namespace HeroEngine.Core.Models
 {
-    public class Mage : AHeroes
+    public class Mage : AHeroes, IAbilityUser
     {
-        private const int HP_PER_LEVEL = 15;
-        private const int MANA_PER_LEVEL = 15;
-        private const int DMG_PER_LEVEL = 20;
-
-        private const int BASE_HP = 100;
-        private const int BASE_MANA = 25;
-        private const int BASE_DAMAGE = 30;
-
         private int Mana { get; set; }
+
+        private int CurrentMana { get; set; }
         private static int WeaponLevel { get; set; } = 5;
+
+        private List<IAbility> abilities = new();
+
+        public IReadOnlyList<IAbility> Abilities => abilities;
 
         public Mage(string name, int level) : base(name, level)
         {
             // Stats base for level 1
-            int baseHP = BASE_HP;
-            int baseMana = BASE_MANA;
-            int baseDamage = BASE_DAMAGE;
+            int baseHP = UIConfig.MageBaseHP;
+            int baseMana = UIConfig.MageBaseMana;
+            int baseDamage = UIConfig.MageBaseDmg;
 
             // Scalable
-            MaxHP = baseHP + (level * HP_PER_LEVEL);
-            Mana = baseMana + (level * MANA_PER_LEVEL);
-            DmgAttack = baseDamage + (level * DMG_PER_LEVEL);
+            MaxHP = baseHP + (level * UIConfig.MageHPPerLevel);
+            Mana = baseMana + (level * UIConfig.MageManaPerLevel);
+            DmgAttack = baseDamage + (level * UIConfig.MageDmgPerLevel);
 
             CurrentHP = MaxHP;
+            CurrentMana = Mana;
+        }
+        public void AddAbility(IAbility ability)
+        {
+            bool alreadyHasAbility = abilities.Any(a => a.Name == ability.Name);
+
+            if (alreadyHasAbility)
+            {
+                Console.WriteLine($"{Name} already has the ability {ability.Name}.");
+                return;
+            }
+
+            abilities.Add(ability);
+            Console.WriteLine($"\n{ability.Name} assigned to {Name}.");
+        }
+
+        public void UseAbility(IAbility ability)
+        {
+            if (CurrentMana < ability.ManaCost)
+            {
+                Console.WriteLine(UIConfig.MsgNoMana);
+                return;
+            }
+
+            CurrentMana -= ability.ManaCost;
+            if (CurrentMana < 0)
+                CurrentMana = 0;
+
+            Console.WriteLine($"Mana: {CurrentMana}/{Mana}");
+
+            ability.Use(this);
         }
 
         public override void Presentation()
         {
             Console.WriteLine($"==={Name}'s STATS===");
-            Console.WriteLine($"Level: {Level}, HP: {MaxHP}, Mana: {Mana}, Damage: {DmgAttack}, Weapon Level: {WeaponLevel}");
+            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}, Mana: {CurrentMana}/{Mana}, Damage: {DmgAttack}, Weapon Level: {WeaponLevel}");
+            Console.WriteLine(UIConfig.MsgAbilities);
+            if (!abilities.Any())
+            {
+                Console.WriteLine(UIConfig.MsgAbilitiesNone);
+            }
+            else
+            {
+                foreach (var ability in abilities.OrderByDescending(a => a.Rarity).ToList())
+                {
+                    Console.WriteLine($" - {ability.Name} [{ability.Rarity}]");
+                }
+            }
         }
 
         public override void Attack()
