@@ -1,8 +1,12 @@
-﻿using HeroEngine.UI;
+﻿using HeroEngine.Interfaces;
+using HeroEngine.UI;
 using System;
 
 namespace HeroEngine.Core.Models
 {
+    /// <summary>
+    /// Represents a Rogue hero class focused on high damage and crit.
+    /// </summary>
     public class Rogue : AHeroes
     {
         private double DmgMultiplier { get; set; }
@@ -10,29 +14,30 @@ namespace HeroEngine.Core.Models
 
         public Rogue(string name, int level) : base(name, level)
         {
-            // Stats base for level 1
-            int baseHP = UIConfig.RogueBaseHP;
-            int baseDamage = UIConfig.RogueBaseDmg;
-            double baseCritDamage = UIConfig.RogueBaseDmgMultiplier;
+            int baseHP = UIConfig.Rogue.RogueBaseHP;
+            int baseDamage = UIConfig.Rogue.RogueBaseDmg;
+            double baseCritDamage = UIConfig.Rogue.RogueBaseDmgMultiplier;
 
-            // Scalable
-            MaxHP = baseHP + (level * UIConfig.RogueHPPerLevel);
-            DmgAttack = baseDamage + (level * UIConfig.RogueDmgPerLevel);
-            DmgMultiplier = baseCritDamage + (level * UIConfig.RogueDmgMultiplierPerLevel);
+            MaxHP = baseHP + (level * UIConfig.Rogue.RogueHPPerLevel);
+            DmgAttack = baseDamage + (level * UIConfig.Rogue.RogueDmgPerLevel);
+            DmgMultiplier = baseCritDamage + (level * UIConfig.Rogue.RogueDmgMultiplierPerLevel);
 
             CurrentHP = MaxHP;
         }
 
         public override void Presentation()
         {
-            Console.WriteLine($"==={Name}'s STATS===");
-            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}, Damage: {DmgAttack} DmgMultiplier: {Math.Round(DmgMultiplier, 2)}, Hidden Weapons: {HiddenWeapons}");
+            Console.WriteLine(UIConfig.General.NameStats, Name);
+            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}/{MaxHP}, Damage: {DmgAttack} DmgMultiplier: {Math.Round(DmgMultiplier, 2)}, Hidden Weapons: {HiddenWeapons}");
         }
 
-        public override void Attack()
+        public override void TakeTurn(List<ICombatant> allies, List<ICombatant> enemies)
         {
-            double totalDmg = DmgAttack * DmgMultiplier; 
-            Console.WriteLine($"{Name} attacks! Deals {Math.Round(totalDmg,2)} damage.");
+            if (!enemies.Any()) return;
+
+            var target = enemies.First();
+
+            BasicAttack(target);
         }
 
         public override void ReceiveDamage(int dmgReceived)
@@ -40,10 +45,6 @@ namespace HeroEngine.Core.Models
             CurrentHP -= dmgReceived;
             if (CurrentHP < 0)
                 CurrentHP = 0;
-
-            Console.WriteLine($"{Name} receives {dmgReceived} damage!");
-
-            Console.WriteLine($"HP: {CurrentHP}/{MaxHP}");
         }
     }
 }

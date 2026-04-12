@@ -6,8 +6,14 @@ using System;
 
 namespace HeroEngine.UI
 {
+    /// <summary>
+    /// Provides a console-based menu system for creating, listing, assigning, and using abilities.
+    /// </summary>
     public static class AbilityMenu
     {
+        /// <summary>
+        /// Creates a new ability by requesting user input and registering it in the AbilityManager.
+        /// </summary>
         public static void CreateAbility()
         {
             string abilityName = GetAbilityName();
@@ -17,18 +23,21 @@ namespace HeroEngine.UI
             AbilityType type = MapAbilityType(typeInput);
             AbilityRarity rarity = MapAbilityRarity(rarityInput);
 
-            int manaCost = (int)(UIConfig.BaseManaCost * Ability.GetRarityMultiplier(rarity));
+            int manaCost = (int)(UIConfig.AbilityMenu.BaseManaCost * Ability.GetRarityMultiplier(rarity));
 
             AbilityManager.AddAbility(new Ability(abilityName, manaCost, type, rarity));
         }
 
+        /// <summary>
+        /// Displays a list of all available abilities sorted by rarity.
+        /// </summary>
         public static void ListAbilities()
         {
             var abilities = AbilityManager.GetAbilities();
 
             if (abilities.Count == 0)
             {
-                Console.WriteLine(UIConfig.NoAbilitiesToList);
+                Console.WriteLine(UIConfig.AbilityMenu.NoAbilitiesToList);
             }
             else
             {
@@ -40,6 +49,10 @@ namespace HeroEngine.UI
             }
         }
 
+        /// <summary>
+        /// Assigns an available ability from the system to a hero.
+        /// </summary>
+        /// <param name="hero">The hero receiving the ability.</param>
         public static void AsignAbilityToHero(AHeroes hero)
         {
             if (hero is IAbilityUser abilityUser)
@@ -52,7 +65,7 @@ namespace HeroEngine.UI
                     Console.WriteLine($"{i + 1} - {abilities[i].Name}");
                 }
 
-                Console.Write(UIConfig.MenuChooseAbility);
+                Console.Write(UIConfig.AbilityMenu.ChooseAbilityToAsign);
                 if (int.TryParse(Console.ReadLine(), out int numberAbilityInput))
                 {
                     if (numberAbilityInput > 0 && numberAbilityInput <= abilities.Count)
@@ -61,26 +74,31 @@ namespace HeroEngine.UI
                     }
                     else
                     {
-                        Console.WriteLine(UIConfig.ErrorNumberInput);
+                        Console.WriteLine(UIConfig.General.ErrorNumberInput);
                     }
                 }
                 else
                 {
-                    Console.WriteLine(UIConfig.ErrorNumberInput);
+                    Console.WriteLine(UIConfig.General.ErrorNumberInput);
                 }
                 
             }
             else
             {
-                Console.WriteLine(UIConfig.HeroCantHabilities);
+                Console.WriteLine(UIConfig.AbilityMenu.HeroCantHabilities);
             }
         }
 
-        public static void ChooseAbilityToFight(AHeroes hero)
+        /// <summary>
+        /// Allows a hero to select and use one of their abilities against a target in combat.
+        /// </summary>
+        /// <param name="hero">The hero using the ability.</param>
+        /// <param name="target">The combat target affected by the ability.</param>
+        public static void ChooseAbilityToFight(AHeroes hero, ICombatant target)
         {
             if (hero is not IAbilityUser abilityUser)
             {
-                Console.WriteLine(UIConfig.CantUseHabilities);
+                Console.WriteLine(UIConfig.AbilityMenu.CantUseHabilities);
                 return;
             }
 
@@ -88,7 +106,7 @@ namespace HeroEngine.UI
 
             if (abilities.Count == 0)
             {
-                Console.WriteLine(UIConfig.NoAbilitiesEquiped);
+                Console.WriteLine(UIConfig.AbilityMenu.NoAbilitiesEquiped);
                 return;
             }
 
@@ -97,18 +115,18 @@ namespace HeroEngine.UI
             {
                 Console.WriteLine($"{i + 1}. {abilities[i].Name}");
             }
-            Console.Write(UIConfig.MenuChooseHability);
+            Console.Write(UIConfig.AbilityMenu.aChooseHability);
 
             if (!int.TryParse(Console.ReadLine(), out int choice) ||
                 choice < 1 || choice > abilities.Count)
             {
-                Console.WriteLine(UIConfig.ErrorNumberInput);
+                Console.WriteLine(UIConfig.General.ErrorNumberInput);
                 return;
             }
 
             var selectedAbility = abilities[choice - 1];
 
-            abilityUser.UseAbility(selectedAbility);
+            abilityUser.UseAbility(selectedAbility, target);
         }
 
         private static string GetAbilityName()
@@ -117,14 +135,14 @@ namespace HeroEngine.UI
 
             do
             {
-                Console.Write(UIConfig.MenuAbilityName);
+                Console.Write(UIConfig.AbilityMenu.MenuAbilityName);
                 name = Console.ReadLine();
 
                 bool alreadyExists = AbilityManager.GetAbilities().Any(a => a.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
                 if (alreadyExists)
                 {
-                    Console.WriteLine(UIConfig.NameAlreadyExist);
+                    Console.WriteLine(UIConfig.AbilityMenu.NameAlreadyExist);
                     name = null;
                 }
 
@@ -140,18 +158,18 @@ namespace HeroEngine.UI
 
             do
             {
-                Console.WriteLine(UIConfig.MenuAbilityAttack);
-                Console.WriteLine(UIConfig.MenuAbilityDefense);
-                Console.WriteLine(UIConfig.MenuAbilityHealing);
-                Console.WriteLine(UIConfig.MenuAbilitySupport);
-                Console.Write(UIConfig.MenuAbilityType);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilityAttack);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilityDefense);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilityHealing);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilitySupport);
+                Console.Write(UIConfig.AbilityMenu.MenuAbilityType);
 
                 valid = int.TryParse(Console.ReadLine(), out input)
                         && input >= 1 && input <= 4;
 
                 if (!valid)
                 {
-                    Console.WriteLine(UIConfig.ErrorNumberInput);
+                    Console.WriteLine(UIConfig.General.ErrorNumberInput);
                 }
 
             } while (!valid);
@@ -166,18 +184,18 @@ namespace HeroEngine.UI
 
             do
             {
-                Console.WriteLine(UIConfig.MenuAbilityCommon);
-                Console.WriteLine(UIConfig.MenuAbilityRare);
-                Console.WriteLine(UIConfig.MenuAbilityEpic);
-                Console.WriteLine(UIConfig.MenuAbilityLegendary);
-                Console.Write(UIConfig.MenuAbilityRarity);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilityCommon);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilityRare);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilityEpic);
+                Console.WriteLine(UIConfig.AbilityMenu.MenuAbilityLegendary);
+                Console.Write(UIConfig.AbilityMenu.MenuAbilityRarity);
 
                 valid = int.TryParse(Console.ReadLine(), out input)
                         && input >= 1 && input <= 4;
 
                 if (!valid)
                 {
-                    Console.WriteLine(UIConfig.ErrorNumberInput);
+                    Console.WriteLine(UIConfig.General.ErrorNumberInput);
                 }
 
             } while (!valid);

@@ -1,54 +1,52 @@
-﻿using HeroEngine.UI;
+﻿using HeroEngine.Interfaces;
+using HeroEngine.UI;
 using System;
 
 namespace HeroEngine.Core.Models
 {
+    /// <summary>
+    /// Represents a Warrior hero class focused on high durability and melee combat.
+    /// Specializes in strong basic attacks and frontline combat roles.
+    /// </summary>
     public class Warrior : AHeroes
     {
-
-        private readonly string battleCry = UIConfig.BattleCry;
-
         private int Armor;
 
         public Warrior(string name, int level) : base(name, level) 
         {
-            // Stats base for level 1
-            int baseHP = UIConfig.WarriorBaseHP;
-            int baseArmor = UIConfig.WarriorBaseArmor;
-            int baseDamage = UIConfig.WarriorBaseDmg;
+            int baseHP = UIConfig.Warrior.WarriorBaseHP;
+            int baseArmor = UIConfig.Warrior.WarriorBaseArmor;
+            int baseDamage = UIConfig.Warrior.WarriorBaseDmg;
 
-            // Scalable
-            MaxHP = baseHP + (level * UIConfig.WarriorHPPerLevel);
-            Armor = baseArmor + (level * UIConfig.WarriorArmorPerLevel);
-            DmgAttack = baseDamage + (level * UIConfig.WarriorDmgPerLevel);
+            MaxHP = baseHP + (level * UIConfig.Warrior.WarriorHPPerLevel);
+            Armor = baseArmor + (level * UIConfig.Warrior.WarriorArmorPerLevel);
+            DmgAttack = baseDamage + (level * UIConfig.Warrior.WarriorDmgPerLevel);
 
             CurrentHP = MaxHP;
         }
 
         public override void Presentation()
         {
-            Console.WriteLine($"==={Name}'s STATS===");
-            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}, Armor: {Armor}, Damage: {DmgAttack}");
-            Console.WriteLine($"Battle Cry: {battleCry}");
+            Console.WriteLine(UIConfig.General.NameStats, Name);
+            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}/{MaxHP}, Armor: {Armor}, Damage: {DmgAttack}, Battle Cry: {UIConfig.Warrior.BattleCry}");
         }
-        
-        public override void Attack()
+
+        public override void TakeTurn(List<ICombatant> allies, List<ICombatant> enemies)
         {
-            Console.WriteLine($"Battle Cry: {battleCry}");
-            Console.WriteLine($"{Name} attacks! Deals {DmgAttack} damage.");
+            if (!enemies.Any()) return;
+
+            var target = enemies.First();
+
+            BasicAttack(target);
         }
 
         public override void ReceiveDamage(int dmgReceived)
         {
-            int netDmg = Math.Max(0, dmgReceived - Armor); //The use of Math to avoid negative dmg
+            int netDmg = Math.Max(0, dmgReceived - Armor);
             CurrentHP -= netDmg;
 
             if (CurrentHP < 0)
                 CurrentHP = 0;
-
-            Console.WriteLine($"{Name} receives {dmgReceived} damage -> absorbed {Armor} by armor -> net damage: {netDmg}");
-            Console.WriteLine($"HP: {CurrentHP}/{MaxHP}");
-
         }
     }
 }

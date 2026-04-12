@@ -3,25 +3,33 @@ using HeroEngine.UI;
 
 namespace HeroEngine
 {
-    public class Program
+    /// <summary>
+    /// Entry point of the HeroEngine application.
+    /// Handles the main menu loop and user navigation across the system.
+    /// </summary>
+    public static class Program
     {
+        /// <summary>
+        /// Main application entry point.
+        /// Displays the main menu and routes user input to the corresponding systems.
+        /// </summary>
         public static void Main()
         {
             bool exit = false;
 
-            Console.WriteLine(UIConfig.Welcome);
+            Console.WriteLine(UIConfig.MainMenu.Welcome);
 
             do
             {
-                Console.WriteLine(UIConfig.MenuHeroEngine);
-                Console.WriteLine(UIConfig.MenuCreateHero);
-                Console.WriteLine(UIConfig.MenuHeroStats);
-                Console.WriteLine(UIConfig.MenuCreateAbility);
-                Console.WriteLine(UIConfig.MenuAbilityStats);
-                Console.WriteLine(UIConfig.MenuAsignAbilityToHero);
-                Console.WriteLine(UIConfig.MenuCombat);
-                Console.WriteLine(UIConfig.MenuExit);
-                Console.Write(UIConfig.MenuChooseOption);
+                Console.WriteLine(UIConfig.MainMenu.MenuHeroEngine);
+                Console.WriteLine(UIConfig.MainMenu.MenuCreateHero);
+                Console.WriteLine(UIConfig.MainMenu.MenuHeroStats);
+                Console.WriteLine(UIConfig.MainMenu.MenuCreateAbility);
+                Console.WriteLine(UIConfig.MainMenu.MenuAbilityStats);
+                Console.WriteLine(UIConfig.MainMenu.MenuAsignAbilityToHero);
+                Console.WriteLine(UIConfig.MainMenu.MenuCombat);
+                Console.WriteLine(UIConfig.MainMenu.MenuExit);
+                Console.Write(UIConfig.MainMenu.MenuChooseOption);
 
                 if (int.TryParse(Console.ReadLine(), out int numberMenuInput))
                 {
@@ -29,7 +37,7 @@ namespace HeroEngine
                     {
                         case 0:
                             exit = true;
-                            Console.Write(UIConfig.GoodBye);
+                            Console.Write(UIConfig.MainMenu.GoodBye);
                             break;
 
                         case 1:
@@ -52,17 +60,17 @@ namespace HeroEngine
                             break;
 
                         case 6:
-                            HeroMenu.ChooseHeroToFigth();
+                            CharacterMenu.BringCharacterToFight();
                             break;
 
                         default:
-                            Console.WriteLine(UIConfig.ErrorNumberInput);
+                            Console.WriteLine(UIConfig.General.ErrorNumberInput);
                             break;
                     }
                 }
                 else
                 {
-                    Console.WriteLine(UIConfig.ErrorNumberInput);
+                    Console.WriteLine(UIConfig.General.ErrorNumberInput);
                 }
                 Console.WriteLine();
 

@@ -1,18 +1,26 @@
 ﻿using HeroEngine.Core.Managers;
 using HeroEngine.Core.Models;
 using HeroEngine.Core.Services;
+using HeroEngine.Interfaces;
 using System;
 
 namespace HeroEngine.UI
 {
+    // <summary>
+    /// Provides a console-based menu system for creating, listing, and managing heroes.
+    /// Also handles hero-related configuration such as abilities assignment.
+    /// </summary>
     public static class HeroMenu
     {
+        /// /// <summary>
+        /// Creates a new hero based on user input (type, name, and level) and registers it in the HeroManager.
+        /// </summary>
         public static void CreateHero()
         {
-            Console.WriteLine(UIConfig.MenuWarrior);
-            Console.WriteLine(UIConfig.MenuMage);
-            Console.WriteLine(UIConfig.MenuRogue);
-            Console.Write(UIConfig.MenuChooseType);
+            Console.WriteLine(UIConfig.HeroMenu.MenuWarrior);
+            Console.WriteLine(UIConfig.HeroMenu.MenuMage);
+            Console.WriteLine(UIConfig.HeroMenu.MenuRogue);
+            Console.Write(UIConfig.HeroMenu.MenuChooseType);
 
             string? heroName;
             int heroLevel;
@@ -21,14 +29,9 @@ namespace HeroEngine.UI
             {
                 if (numberMenuInput >= 1 && numberMenuInput <= 3)
                 {
-                    do
-                    {
-                        Console.Write(UIConfig.MenuChooseName);
-                        heroName = Console.ReadLine();
+                    heroName = GetHeroName();
 
-                    } while (string.IsNullOrWhiteSpace(heroName));
-
-                    Console.Write(UIConfig.MenuChooseLevel);
+                    Console.Write(UIConfig.HeroMenu.MenuChooseLevel);
 
                     if (int.TryParse(Console.ReadLine(), out int numberLevelInput) && numberLevelInput >= 2 && numberLevelInput <= 3)
                     {
@@ -56,22 +59,25 @@ namespace HeroEngine.UI
                 }
                 else
                 {
-                    Console.WriteLine(UIConfig.ErrorNumberInput);
+                    Console.WriteLine(UIConfig.General.ErrorNumberInput);
                 }
             }
             else
             {
-                Console.WriteLine(UIConfig.ErrorNumberInput);
+                Console.WriteLine(UIConfig.General.ErrorNumberInput);
             }
         }
 
+        /// <summary>
+        /// Displays all registered heroes in the system.
+        /// </summary>
         public static void ListHeroes()
         {
             var heroes = HeroManager.GetHeroes();
 
             if (heroes.Count == 0)
             {
-                Console.WriteLine(UIConfig.NoHeroesToList);
+                Console.WriteLine(UIConfig.HeroMenu.NoHeroesToList);
             }
             else
             {
@@ -82,6 +88,10 @@ namespace HeroEngine.UI
                 }
             }
         }
+
+        /// <summary>
+        /// Allows the user to select a hero and assign an available ability to them.
+        /// </summary>
         public static void ChooseHeroToAsignAbility()
         {
             var heroes = HeroManager.GetHeroes();
@@ -97,7 +107,7 @@ namespace HeroEngine.UI
                     Console.WriteLine($"{i + 1} - {heroes[i].Name}");
                 }
 
-                Console.Write(UIConfig.ChooseHeroToAsignAbility);
+                Console.Write(UIConfig.HeroMenu.ChooseHeroToAsignAbility);
                 if (int.TryParse(Console.ReadLine(), out int numberHeroInput))
                 {
                     if (numberHeroInput > 0 && numberHeroInput <= heroes.Count)
@@ -107,59 +117,40 @@ namespace HeroEngine.UI
                     }
                     else
                     {
-                        Console.WriteLine(UIConfig.ErrorNumberInput);
+                        Console.WriteLine(UIConfig.General.ErrorNumberInput);
                     }
                 }
                 else
                 {
-                    Console.WriteLine(UIConfig.ErrorNumberInput);
+                    Console.WriteLine(UIConfig.General.ErrorNumberInput);
                 }
             }
             else
             {
-                Console.WriteLine(UIConfig.NoHeroesOrHabilities);
+                Console.WriteLine(UIConfig.HeroMenu.NoHeroesOrHabilities);
             }
         }
 
-        public static void ChooseHeroToFigth()
+        private static string GetHeroName()
         {
-            var heroes = HeroManager.GetHeroes();
+            string? name;
 
-            if (heroes.Count != 0)
+            do
             {
-                for (int i = 0; i < heroes.Count; i++)
+                Console.Write(UIConfig.HeroMenu.MenuChooseName);
+                name = Console.ReadLine();
+
+                bool alreadyExists = HeroManager.GetHeroes().Any(a => a.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+                if (alreadyExists)
                 {
-                    Console.WriteLine($"{i + 1} - {heroes[i].Name}");
+                    Console.WriteLine(UIConfig.Heroes.HeroAlreadyExist);
+                    name = null;
                 }
 
-                Console.Write(UIConfig.MenuChooseHero);
-                if (int.TryParse(Console.ReadLine(), out int numberHeroInput))
-                {
-                    if (numberHeroInput > 0 && numberHeroInput <= heroes.Count)
-                    {
-                        if (heroes[numberHeroInput - 1].CurrentHP > 0)
-                        {
-                            CombatService.StartCombat(heroes[numberHeroInput - 1]);
-                        }
-                        else
-                        {
-                            Console.WriteLine(UIConfig.HeroIsDead);
-                        }
-                    }
-                    else
-                    {
-                        Console.WriteLine(UIConfig.ErrorNumberInput);
-                    }
-                }
-                else
-                {
-                    Console.WriteLine(UIConfig.ErrorNumberInput);
-                }
-            }
-            else
-            {
-                Console.WriteLine(UIConfig.NoHeroesToCombat);
-            }
+            } while (string.IsNullOrWhiteSpace(name));
+
+            return name;
         }
     }
 }
