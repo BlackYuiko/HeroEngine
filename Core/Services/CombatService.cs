@@ -1,66 +1,64 @@
 ﻿using HeroEngine.Core.Models;
+using HeroEngine.Interfaces;
 using HeroEngine.UI;
 using System;
 
 namespace HeroEngine.Core.Services
 {
+    /// <summary>
+    /// Handles the core combat loop logic between heroes and enemies.
+    /// Responsible for turn order, round progression, and combat termination.
+    /// </summary>
     public static class CombatService
     {
-        public static void StartCombat(AHeroes heroChoosed)
+        /// <summary>
+        /// Starts and manages a full combat encounter between heroes and enemies.
+        /// Executes turn-based logic until one team is completely defeated.
+        /// </summary>
+        /// <param name="heroes"></param>
+        /// <param name="enemies"></param>
+        public static void StartCombat(List<ICombatant> heroes, List<ICombatant> enemies)
         {
-            Console.WriteLine($"\nCombat starts with {heroChoosed.Name}!");
+            var allCombatants = heroes.Concat(enemies).ToList();
+            int round = 1;
 
-            while (heroChoosed.CurrentHP > 0)
+            Console.WriteLine(UIConfig.Combat.CombatStarts);
+
+            while (heroes.Any(h => h.IsAlive) && enemies.Any(e => e.IsAlive))
             {
-                Console.WriteLine(UIConfig.CombatNewTurn);
+                Console.WriteLine(UIConfig.Combat.CombatLines);
+                Console.WriteLine(UIConfig.Combat.CombatBattleLog, round);
+                Console.WriteLine(UIConfig.Combat.CombatLines);
 
-                PlayerTurn(heroChoosed);
+                var turnOrder = allCombatants
+                    .Where(c => c.IsAlive)
+                    .OrderByDescending(c => c.GetInitiative())
+                    .ToList();
 
-                
-                EnemyTurn(heroChoosed);
-
-                if (heroChoosed.CurrentHP > 0)
+                foreach (var combatant in turnOrder)
                 {
-                    Console.WriteLine(UIConfig.CombatPreesEnter);
-                    Console.ReadLine();
-                }
-                else
-                {
-                    Console.WriteLine($"\n{heroChoosed.Name} has died!");
-                }
-            }
-            Console.WriteLine(UIConfig.CombatFinished);
-        }
-        private static void PlayerTurn(AHeroes hero)
-        {
-            Console.WriteLine("1. Basic attack");
-            Console.WriteLine("2. Use ability");
-            Console.Write("Choose action [Default: 1]: ");
+                    if (!combatant.IsAlive) continue;
 
-            if (int.TryParse(Console.ReadLine(), out int input))
-            {
-                switch (input)
-                {
-                    case 2:
-                        AbilityMenu.ChooseAbilityToFight(hero);
+                    var allies = heroes.Contains(combatant)
+                        ? heroes.Where(h => h.IsAlive).ToList<ICombatant>()
+                        : enemies.Where(e => e.IsAlive).ToList<ICombatant>();
+
+                    var targets = heroes.Contains(combatant)
+                        ? enemies.Where(e => e.IsAlive).ToList<ICombatant>()
+                        : heroes.Where(h => h.IsAlive).ToList<ICombatant>();
+
+                    combatant.TakeTurn(allies, targets);
+
+                    if (!heroes.Any(h => h.IsAlive) || !enemies.Any(e => e.IsAlive))
                         break;
-                    default:
-                        hero.Attack();
-                        break;
                 }
-            }
-            else
-            {
-                hero.Attack();
-            }
-        }
 
-        private static void EnemyTurn(AHeroes heroChoosed)
-        {
-            int dmgEnemies = 10;
+                Console.WriteLine(UIConfig.Combat.CombatPreesEnter);
+                Console.ReadLine();
+                round++;
+            }
 
-            Console.WriteLine(UIConfig.CombatEnemyTurn);
-            heroChoosed.ReceiveDamage(dmgEnemies);
+            Console.WriteLine(UIConfig.Combat.CombatFinished);
         }
     }
 }

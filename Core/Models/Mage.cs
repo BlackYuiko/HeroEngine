@@ -4,6 +4,10 @@ using System;
 
 namespace HeroEngine.Core.Models
 {
+    /// <summary>
+    /// Represents a Mage hero class focused on magical abilities and high damage output.
+    /// Relies on abilities rather than basic attacks for effectiveness.
+    /// </summary>
     public class Mage : AHeroes, IAbilityUser
     {
         private int Mana { get; set; }
@@ -17,15 +21,13 @@ namespace HeroEngine.Core.Models
 
         public Mage(string name, int level) : base(name, level)
         {
-            // Stats base for level 1
-            int baseHP = UIConfig.MageBaseHP;
-            int baseMana = UIConfig.MageBaseMana;
-            int baseDamage = UIConfig.MageBaseDmg;
+            int baseHP = UIConfig.Mage.MageBaseHP;
+            int baseMana = UIConfig.Mage.MageBaseMana;
+            int baseDamage = UIConfig.Mage.MageBaseDmg;
 
-            // Scalable
-            MaxHP = baseHP + (level * UIConfig.MageHPPerLevel);
-            Mana = baseMana + (level * UIConfig.MageManaPerLevel);
-            DmgAttack = baseDamage + (level * UIConfig.MageDmgPerLevel);
+            MaxHP = baseHP + (level * UIConfig.Mage.MageHPPerLevel);
+            Mana = baseMana + (level * UIConfig.Mage.MageManaPerLevel);
+            DmgAttack = baseDamage + (level * UIConfig.Mage.MageDmgPerLevel);
 
             CurrentHP = MaxHP;
             CurrentMana = Mana;
@@ -44,11 +46,11 @@ namespace HeroEngine.Core.Models
             Console.WriteLine($"\n{ability.Name} assigned to {Name}.");
         }
 
-        public void UseAbility(IAbility ability)
+        public void UseAbility(IAbility ability, ICombatant target)
         {
             if (CurrentMana < ability.ManaCost)
             {
-                Console.WriteLine(UIConfig.MsgNoMana);
+                Console.WriteLine(UIConfig.General.MsgNoMana);
                 return;
             }
 
@@ -56,19 +58,19 @@ namespace HeroEngine.Core.Models
             if (CurrentMana < 0)
                 CurrentMana = 0;
 
-            Console.WriteLine($"Mana: {CurrentMana}/{Mana}");
-
-            ability.Use(this);
+            ability.Use(this, target);
+            Console.WriteLine($" Mana: {CurrentMana}/{Mana}");
         }
 
         public override void Presentation()
         {
-            Console.WriteLine($"==={Name}'s STATS===");
-            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}, Mana: {CurrentMana}/{Mana}, Damage: {DmgAttack}, Weapon Level: {WeaponLevel}");
-            Console.WriteLine(UIConfig.MsgAbilities);
+            Console.WriteLine(UIConfig.General.NameStats, Name);
+            Console.WriteLine($"Level: {Level}, HP: {CurrentHP}/{MaxHP}, Mana: {CurrentMana}/{Mana}, Damage: {DmgAttack}, Weapon Level: {WeaponLevel}");
+            Console.WriteLine(UIConfig.General.MsgAbilities);
+
             if (!abilities.Any())
             {
-                Console.WriteLine(UIConfig.MsgAbilitiesNone);
+                Console.WriteLine(UIConfig.General.MsgAbilitiesNone);
             }
             else
             {
@@ -79,9 +81,27 @@ namespace HeroEngine.Core.Models
             }
         }
 
-        public override void Attack()
+        public override void TakeTurn(List<ICombatant> allies, List<ICombatant> enemies)
         {
-            Console.WriteLine($"{Name} attacks! Deals {DmgAttack} damage.");
+            if (!enemies.Any()) return;
+
+            var target = enemies.First();
+            
+            if (this is IAbilityUser abilityUser && abilityUser.Abilities.Any())
+            {
+                Console.WriteLine($"{Name}' turn.");
+                Console.WriteLine(UIConfig.General.MenuChooseAttack);
+                Console.WriteLine(UIConfig.General.MenuChooseAbility2);
+                Console.Write(UIConfig.General.MenuChooseAction);
+
+                if (int.TryParse(Console.ReadLine(), out int input) && input == 2)
+                {
+                    AbilityMenu.ChooseAbilityToFight(this, target);
+                    return;
+                }
+                Console.WriteLine();
+            }
+            BasicAttack(target);
         }
 
         public override void ReceiveDamage(int dmgReceived)
@@ -89,10 +109,6 @@ namespace HeroEngine.Core.Models
             CurrentHP -= dmgReceived;
             if (CurrentHP < 0)
                 CurrentHP = 0;
-
-            Console.WriteLine($"{Name} receives {dmgReceived} damage!");
-
-            Console.WriteLine($"HP: {CurrentHP}/{MaxHP}");
         }
     }
 }
